@@ -326,17 +326,38 @@
       }
       @media (max-width: 760px) {
         .app { flex-direction: column; }
+        /* Navegación como Ranita: fila arriba con icono+nombre, scroll
+           horizontal, fija al bajar (sticky/fixed top). */
         .sidebar {
-          position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 50;
-          width: auto; flex: none; height: auto; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-          background: linear-gradient(180deg, #e9dcfa, #ddcdf6);
-          box-shadow: 0 -4px 18px rgba(124,83,196,.18);
+          position: fixed; left: 0; right: 0; top: 0; bottom: auto; z-index: 50;
+          width: auto; flex: none; height: auto; overflow: visible;
+          padding: calc(8px + env(safe-area-inset-top)) 12px 10px; gap: 8px;
+          background: linear-gradient(180deg, #eee2fb, #e2d2f7);
+          border-bottom: 2px solid var(--lila-rail);
+          box-shadow: 0 4px 18px rgba(124,83,196,.16);
         }
-        .brand-card, .side-foot { display: none; }
-        nav.mainnav { flex-direction: row; justify-content: space-between; gap: 0; }
-        .nav-btn { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 0; flex: 1 1 0; min-width: 0; align-items: center; border-radius: 10px; }
-        .nav-btn svg { width: 22px; height: 22px; flex: none; }
-        .main { padding: 16px 13px 108px; }
+        .brand-card { padding: 7px 12px; border-radius: 14px; }
+        .brand-card .lav, .brand-card p, .side-foot { display: none; }
+        .brand-card h1 { font-size: 18px; max-width: none; }
+        nav.mainnav {
+          flex-direction: row; flex-wrap: nowrap; gap: 6px;
+          overflow-x: auto; -webkit-overflow-scrolling: touch;
+          scrollbar-width: none; padding-bottom: 2px;
+        }
+        nav.mainnav::-webkit-scrollbar { display: none; }
+        .nav-btn {
+          flex: 0 0 auto; width: auto; white-space: nowrap;
+          flex-direction: row; align-items: center; gap: 7px;
+          padding: 7px 11px; font-size: 13.5px; border-radius: 12px;
+          border: 2px solid transparent;
+        }
+        .nav-btn svg { width: 18px; height: 18px; flex: none; }
+        .nav-btn.active {
+          background: #fff; color: var(--lila-dark);
+          border-color: var(--lila);
+          box-shadow: 0 3px 10px rgba(124,83,196,.20);
+        }
+        .main { padding: 118px 13px 44px; }
         .span2, .span3, .span6 { grid-column: span 6; }
         .greet h2 { font-size: 25px; }
         .greet img { height: 54px; }
@@ -347,7 +368,7 @@
         .cal-ev { font-size: 9.5px; padding: 1px 4px; }
         .habit-row { grid-template-columns: minmax(0, 1fr) repeat(7, 29px) auto; gap: 4px; }
         .day-check { width: 28px; height: 28px; border-radius: 8px; }
-        .toast { bottom: 96px; }
+        .toast { bottom: 26px; }
       }
     
       /* ===== Puerta de acceso (candado Sheet & Sweet) ===== */
